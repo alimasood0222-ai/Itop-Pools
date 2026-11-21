@@ -361,5 +361,16 @@
   "category": "pavers",
   "credit": "iTop Pools website",
   "source": "https://itoppools.com/assets/photos/coral-sea-1.webp"
+ },
+ {
+  "id": "fabio",
+  "file": "team/fabio-hesteferson.jpg",
+  "alt": "Fabio Hesteferson, manager of iTop Pools, beside a finished pool in Northeast Florida",
+  "caption": "Fabio Hesteferson iTop Pools manager",
+  "location": "",
+  "model": "",
+  "category": "team",
+  "credit": "iTop",
+  "source": ""
  }
 ]
