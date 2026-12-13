@@ -544,3 +544,6 @@ footer .f-col a:hover,footer .f-col a:focus-visible{color:#fff}
 .fl .dot{z-index:1}
 .flow::before{right:calc((100% - 84px) / 7 - 28px)}
 .flow.in::after{width:calc(100% - 24px - ((100% - 84px) / 7 - 28px))}
+
+/* header links never wrap (added Subcontractors link) */
+.nav ul a{white-space:nowrap}
