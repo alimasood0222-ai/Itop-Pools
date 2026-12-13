@@ -14,7 +14,7 @@ const DIST = path.join(__dirname, '..', 'dist');
 const args = process.argv.slice(2);
 const CLICKS = args.includes('--clicks');
 const SHOTS = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : null;
-const ROUTES = ['/', '/fiberglass-pools/', '/fiberglass-pools/plunge/', '/fiberglass-pools/bondi/', '/fiberglass-pools/whitsunday/', '/fiberglass-pools/milano/', '/3d-pool-design/', '/pool-colors/', '/pool-cost-jacksonville/', '/pool-financing/', '/fiberglass-vs-concrete-vs-vinyl/', '/pool-school/', '/pool-school/permits/', '/our-work/', '/process-and-warranty/', '/about/', '/service-areas/', '/free-3d-design/', '/faq/', '/privacy/'];
+const ROUTES = ['/', '/fiberglass-pools/', '/fiberglass-pools/plunge/', '/fiberglass-pools/bondi/', '/fiberglass-pools/whitsunday/', '/fiberglass-pools/milano/', '/3d-pool-design/', '/pool-colors/', '/pool-cost-jacksonville/', '/pool-financing/', '/fiberglass-vs-concrete-vs-vinyl/', '/pool-school/', '/pool-school/permits/', '/our-work/', '/process-and-warranty/', '/about/', '/service-areas/', '/free-3d-design/', '/faq/', '/privacy/', '/subcontractors/'];
 const VIEWPORTS = [[360, 740], [375, 812], [390, 844], [414, 896], [768, 1024], [844, 390], [1440, 900]];
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.woff2': 'font/woff2', '.js': 'text/javascript', '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.txt': 'text/plain' };
 

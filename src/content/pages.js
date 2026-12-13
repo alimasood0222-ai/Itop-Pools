@@ -120,4 +120,21 @@ const shapes = {
   plunge: { h: 'Plunge fiberglass pools', sl: 'Big enjoyment, small footprint.', ans: 'A plunge pool is a small fiberglass pool for cooling off, sitting and water exercise, and it fits tight lots and courtyards. iTop Pools in Jacksonville offers these Barrier Reef plunge models, from the 16\'6" Crispin to the Coral Cay, which runs up to 30 feet but stays narrow.', filter: m => m.cat === 'plunge' },
 };
 
-module.exports = { cta, costGuide, compare, financing, about, areas, privacy, terms, shapes };
+
+const subsForm = 'https://docs.google.com/forms/d/e/1FAIpQLSckk6L_eq8TTe0DGrugtjUdeGVXpg58g3AVItNvmKu-_Hx9JQ/viewform';
+const subs = `
+<section class="sec subs" id="apply"><div class="wrap subs-in">
+  <aside class="subs-side">
+    <div class="eyebrow">Before you start</div>
+    <h2>Apply in about five minutes.</h2>
+    <p>Have these ready:</p>
+    <ul class="subs-ticks"><li>Your name, mobile number and email</li><li>Company name and IEN number</li><li>Whether you carry workers compensation and liability insurance</li><li>The trades you work in</li><li>Your resume or cover letter (optional)</li></ul>
+    <p class="subs-h">Trades we hire</p>
+    <ul class="subs-trades"><li>General Construction</li><li>Masonry &amp; Exterior</li><li>Carpentry &amp; Woodwork</li><li>Electrical</li><li>Plumbing</li><li>HVAC</li><li>Drywall</li><li>Flooring (Tile, Wood, Vinyl, Carpet)</li><li>Painting &amp; Coating</li><li>Glass</li><li>Welding</li><li>Insulation</li><li>Landscaping</li><li>Paving</li><li>Fencing</li><li>Asphalt</li><li>Drainage Systems</li><li>Truck Driver</li></ul>
+    <p class="subs-note">Applying does not guarantee work. We review every application and keep your information confidential, used only to evaluate subcontractors.</p>
+    <p class="subs-alt">Form not loading? <a href="${subsForm}" target="_blank" rel="noopener">Open it in Google Forms</a>.</p>
+  </aside>
+  <div class="subs-form"><iframe src="${subsForm}?embedded=true" title="Subcontractor application form" loading="lazy">Loading the form. <a href="${subsForm}">Open the subcontractor application</a>.</iframe></div>
+</div></section>`;
+
+module.exports = { cta, costGuide, compare, financing, about, areas, privacy, terms, shapes, subs, subsForm };
