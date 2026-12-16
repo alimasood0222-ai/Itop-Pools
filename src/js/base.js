@@ -98,7 +98,7 @@ if(location.hash.startsWith('#q-')){const t=document.getElementById(location.has
    let n=0;const t=setInterval(()=>{const el=document.querySelector('chat-widget'),sr=el&&el.shadowRoot,w=api();
     if(sr&&sr.querySelector('.lc_text-widget--bubble')&&w&&w.openWidget){clearInterval(t);
      if(!sr.getElementById('itop-hide')){const st=document.createElement('style');st.id='itop-hide';st.textContent='.lc_text-widget--bubble,.lc_text-widget--prompt{display:none!important}';sr.appendChild(st)}
-     G.ok=true}else if(++n>80)clearInterval(t)},250)};
+     G.ok=true;if(sync())watch()}else if(++n>80)clearInterval(t)},250)};
   if(pre)load();else setTimeout(()=>{try{'requestIdleCallback' in window?requestIdleCallback(load,{timeout:4000}):load()}catch(e){}},2500)}
  const fmt=el=>el.addEventListener('input',()=>{const d=el.value.replace(/\D/g,'').replace(/^1/,'').slice(0,10);el.value=d.length>6?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d.length>3?`(${d.slice(0,3)}) ${d.slice(3)}`:d});
  fmt(ph);fmt($('#cbPhone'));
