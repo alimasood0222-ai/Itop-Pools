@@ -28,11 +28,17 @@ drawer.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=$$('a[href
 (()=>{let sx=null,sy=0,dx=0;drawer.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0},{passive:true});
  drawer.addEventListener('touchmove',e=>{if(sx===null)return;dx=e.touches[0].clientX-sx;if(Math.abs(e.touches[0].clientY-sy)>Math.abs(dx)){sx=null;drawer.style.transform='';return}if(e.cancelable)e.preventDefault();if(dx>0)drawer.style.transform='translateX('+dx+'px)'},{passive:false});
  drawer.addEventListener('touchend',()=>{if(sx!==null&&dx>70)drClose();else drawer.style.transform='';sx=null},{passive:true})})();
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-scroll]');if(!a)return;e.preventDefault();const t=$(a.getAttribute('href'));t&&t.scrollIntoView({behavior:'smooth'})});
+/* Jump links: home sections below the fold are drawn lazily (content-visibility), so their height is only a guess until rendered.
+   Draw them all first, scroll to the exact spot, and correct once the scroll has finished. */
+const jump=t=>{if(!t)return;document.documentElement.classList.add('cv-all');requestAnimationFrame(()=>{const m=parseFloat(getComputedStyle(t).scrollMarginTop)||0,top=()=>Math.round(scrollY+t.getBoundingClientRect().top-m);const fix=()=>{removeEventListener('scrollend',fix);if(Math.abs(t.getBoundingClientRect().top-m)>6)scrollTo({top:top(),behavior:'instant'})};addEventListener('scrollend',fix);scrollTo({top:top(),behavior:reduce?'instant':'smooth'})})};
+if(location.hash.length>1){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));t&&addEventListener('load',()=>setTimeout(()=>jump(t),50))}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-scroll]');if(!a)return;e.preventDefault();jump($(a.getAttribute('href')))});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 let reveal=function(root=document){$$('.rv:not(.in),.flow:not(.in),.mtx:not(.in),.tli:not(.in)',root).forEach(el=>io.observe(el))};
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.to;let s=null;const step=ts=>{if(!s)s=ts;const k=Math.min(1,(ts-s)/1400);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);co.unobserve(el)}),{threshold:.6});
-$$('.count').forEach(el=>co.observe(el));
+// real numbers are in the HTML (for search engines and no-JS); count up from 0 only when animating
+$$('.count').forEach(el=>{if(reduce)return;el.textContent='0';co.observe(el)});
+const mm=$('#mMore');mm&&(mm.onclick=()=>{$('#mList').classList.add('all');mm.hidden=true});
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
 const openLB=src=>{$('#lb img').src=src;$('#lb').classList.add('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').classList.remove('on');drClose();document.body.classList.remove('fp-open-s')}});
@@ -59,7 +65,7 @@ if(!isTouch&&!reduce){document.addEventListener('pointermove',e=>{const b=e.targ
 const _reveal=reveal;reveal=function(root){stagger(root);imgRev(root);_reveal(root)};
 /* marks the current section in the menus */
 (()=>{const root={model:'pools',article:'learn',shape:'pools',compare:'learn',financing:'cost'}[PAGE]||PAGE;$$('#navLinks a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===root));$$('#drawer [data-r]').forEach(a=>{const on=a.dataset.r===root;a.classList.toggle('on',on);if(on&&a.tagName==='A')a.setAttribute('aria-current','page')})})();
-document.addEventListener('click',e=>{if(e.target.closest('a[href^="tel:"]'))track('phone_click');if(e.target.closest('a[href^="mailto:"]'))track('email_click');const h=e.target.closest('a[href^="#"]');if(h&&!h.hasAttribute('data-scroll')){e.preventDefault();const id=h.getAttribute('href').slice(1);const t=id&&document.getElementById(id);t&&t.scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="tel:"]'))track('phone_click');if(e.target.closest('a[href^="mailto:"]'))track('email_click');const h=e.target.closest('a[href^="#"]');if(h&&!h.hasAttribute('data-scroll')){e.preventDefault();const id=h.getAttribute('href').slice(1);jump(id&&document.getElementById(id))}});
 /* a link to one question opens its answer */
 if(location.hash.startsWith('#q-')){const t=document.getElementById(location.hash.slice(1));if(t&&!t.classList.contains('open'))t.querySelector('button').click()}
 

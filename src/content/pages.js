@@ -81,12 +81,13 @@ const about = `
 const areas = `
 <section class="sec guide"><div class="wrap guide-w">
   <h2>Where does iTop Pools build fiberglass pools?</h2>
-  <p class="answer">iTop Pools builds Barrier Reef fiberglass pools across Northeast Florida, including Jacksonville, Ponte Vedra Beach, Nocatee, St. Johns, St. Augustine, Julington Creek, Fleming Island, Orange Park, Mandarin, Jacksonville Beach, Green Cove Springs and Middleburg. The free site visit confirms access, setbacks and permit requirements for your property.</p>
+  <p class="answer">iTop Pools builds Barrier Reef fiberglass pools across Northeast Florida, including Jacksonville, Ponte Vedra Beach, Nocatee, St. Johns, St. Augustine, Julington Creek, Fleming Island, Orange Park, Mandarin, Jacksonville Beach, Green Cove Springs, Middleburg, Yulee and Fernandina Beach. The free site visit confirms access, setbacks and permit requirements for your property.</p>
   <h2>Which areas do you serve by county?</h2>
   <div class="ct-wrap"><table class="cost-tbl"><thead><tr><th scope="col">County</th><th scope="col">Communities</th></tr></thead><tbody>
     <tr><th scope="row">Duval</th><td data-l="Communities">Jacksonville, Mandarin, Jacksonville Beach</td></tr>
     <tr><th scope="row">St. Johns</th><td data-l="Communities">Ponte Vedra Beach, Nocatee, St. Johns, St. Augustine, Julington Creek</td></tr>
     <tr><th scope="row">Clay</th><td data-l="Communities">Fleming Island, Orange Park, Green Cove Springs, Middleburg</td></tr>
+    <tr><th scope="row">Nassau</th><td data-l="Communities">Yulee, Fernandina Beach</td></tr>
   </tbody></table></div>
   <h2>What should you check before building in your area?</h2>
   <ul><li><strong>Building permit.</strong> Your city or county reviews the site plan, setbacks, electrical and drainage. <a href="/pool-school/permits/">Read about permits</a>.</li><li><strong>HOA review.</strong> Many planned communities want drawings and materials before approving. Our 3D design and site plan help with this.</li><li><strong>Safety feature.</strong> Florida law requires new residential pools to have at least one approved safety feature.</li><li><strong>Access.</strong> Narrow lots or pools behind the house may need a crane. <a href="/pool-school/access/">See how a shell gets into your yard</a>.</li></ul>

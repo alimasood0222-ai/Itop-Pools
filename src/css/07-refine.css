@@ -252,7 +252,7 @@ footer .f-col a:hover,footer .f-col a:focus-visible{color:#fff}
 .f-legal a{color:rgba(255,255,255,.55)}
 .f-legal a:hover{color:#fff}
 .f-legal span{color:rgba(255,255,255,.2)}
-.f-note{margin-top:14px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.4)}
+.f-note{margin-top:14px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.62)}
 @media (max-width:1100px){.f-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.f-brand{grid-column:1/-1}}
 @media (max-width:680px){
   footer{padding:60px 0 110px}
@@ -570,3 +570,29 @@ footer .f-col a:hover,footer .f-col a:focus-visible{color:#fff}
 
 /* GoHighLevel widget (Jessica): invisible until it is opened from our button, so its own bubble never flashes while it loads */
 chat-widget:not([data-active="true"]){visibility:hidden!important}
+
+/* Audit fixes, Dec 2026 */
+/* jump links: draw every home section before scrolling so the target lands where it should */
+.cv-all .route[data-route=home]>section{content-visibility:visible!important}
+section[id]{scroll-margin-top:90px}
+/* iPad (681-1100px): keep the call button and the free 3D design button in the sticky header */
+@media (min-width:681px) and (max-width:1100px){
+  .nav .bar>.btn{display:inline-flex;padding:12px 18px;font-size:14px}
+  .nav .phone{display:flex;margin-left:auto}
+  .nav .bar{gap:12px}
+  .nav .burger{margin-left:0}
+}
+@media (min-width:681px) and (max-width:900px){.nav .phone span{display:none}}
+@media (min-width:901px) and (max-width:1100px){.nav .phone span{display:inline}}
+/* studio model list: on phones show the first six (and the chosen one) until "Show all" is pressed */
+.mlist-more{display:none}
+@media (max-width:680px){
+  .mlist:not(.all)>button:nth-child(n+7):not(.on){display:none}
+  .mlist-more{display:block;width:100%;margin:10px 0 4px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-weight:600;font-size:14px}
+  .mlist.all+.mlist-more{display:none}
+  /* shorter phone page: two guides and five questions, each with a link to the full list */
+  #artHome>:nth-child(n+3){display:none}
+  #faqList .fq-list>.qa:nth-child(n+6){display:none}
+  /* footer links: at least 44px tall to tap */
+  footer .f-col li a{display:inline-flex;align-items:center;min-height:44px}
+}
